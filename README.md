@@ -1,58 +1,126 @@
-# Arena Agent - Auto Fboxmail ID Proxy + Full Cookie
+# 🌟 RenaArena - Arena.ai Agent Mode Toolkit
 
-Repo ini hasil praktek auto temp account tanpa titik + chat Agent Mode.
+Toolkit otomatisasi lengkap untuk **Arena.ai (Agent Mode)** yang mendukung pembuatan akun sementara (*Auto Temp Account*), manajemen sesi & *cookies*, antarmuka chat terminal (CLI), serta *Web Dashboard* lokal dengan fitur **Session Viewer** tanpa perlu membuka situs Arena.ai secara manual.
 
-## Kenapa email tanpa titik?
-Arena nge-normalize Gmail (titik & plus dihapus). Email kayak `marryjems12421@gmail.com` cuma punya 2 base di tempgbox jadi cepet "User already exists".
-Solusi: pake `fboxmail.com` dari generator.email yang bisa custom username tanpa titik, contoh: `monicamabar10@fboxmail.com` (work manual bisa chat)
+---
 
-Format: nama Indo asli + angka tanpa titik
-Contoh: `putriandini4821@fboxmail.com`, `rakawijaya10612@fboxmail.com`
+## 🚀 Fitur Utama
 
-## Proxy Residential ID
-Pake OwlProxy custom_zone_ID biar IP Indonesia (loc=ID, colo=SIN):
-- SG: 175.156.84.100 loc=SG
-- ID: 103.247.22.224 loc=ID (Magelang area)
-```
-http://USERNAME_custom_zone_ID_st__city_sid_65229887_time_0:PASS@change5.owlproxy.com:7778
-```
+- ⚡ **Auto Temp Account (100% Otomatis)**: Membuat akun Arena.ai baru dalam hitungan detik tanpa verifikasi manual. Alur registrasi anonim, pengiriman *magic link*, penerimaan email via inbox sementara, penyetelan password, persetujuan Terms of Use (TOU Consent), hingga *session warmup* dilakukan secara terprogram.
+- 🔐 **Session & Auth Manager**: Mendukung validasi sesi (`/api/me`), penyimpanan akun di `accounts.json`, dan login ulang otomatis jika *cookies* kedaluwarsa.
+- 💬 **Arena Agent Mode Chat**: Mengirim instruksi / tugas ke backend Arena (`/nextjs-api/stream/create-chat`) dan menghasilkan sesi chat interaktif.
+- 🔍 **Local Session Viewer (Tanpa Buka Arena.ai)**: Membaca, memparsing, dan menampilkan isi percakapan & cuplikan respons Agent Mode langsung di terminal (`node cli.js view`) atau melalui Web Dashboard lokal.
+- 🌐 **Web Dashboard UI**: Antarmuka visual berbasis web lokal (`npm run web`) untuk membuat akun dengan *live progress stream*, mengelola sesi, mengirim prompt, dan membaca percakapan sesi secara visual.
+- 🛡️ **reCAPTCHA Enterprise & Bookmarklet Helper**: Dilengkapi *server-side token minter* serta *1-click bookmarklet* untuk mengatasi proteksi reCAPTCHA skor tinggi.
 
-## Cookie Lengkap dari arena/agent
-Wajib ambil 11 cookies setelah login + goto arena/agent:
-```
-arena_visit_id, user_country_code, arena-auth-prod-v1.0, arena-auth-prod-v1.1,
-_ga, _ga_L5C4D55WJJ, _dd_s, cf_clearance, __cf_bm, ph_phc_..., _ga_DB32ZN1WHB
-```
+---
 
-## Flow Auto
-1. Generate fboxmail tanpa titik
-2. GET /agent via ID proxy -> provisional_user_id
-3. Mint recaptcha anchor->reload + anon signup
-4. Magic-link -> poll inbox generator.email via WS wss://generator.email/notificon/ws?email=...
-5. Follow callback redirect chain (merge Set-Cookie tiap hop) -> set-password Ppsm@xxxx
-6. Warmup GET / + /agent -> /api/me -> simpan full cookie
+## 📦 Instalasi
 
-File: `final-auto-fbox.mjs`, `fbox-full.mjs`
+Pastikan telah menginstal **Node.js (v18+)**:
 
-## Chat Agent Mode - Kenapa masih 403?
-Recaptcha v3 score di headless ke-detect bot walau pake stealth + residential proxy.
-Repo asli `firirumniaaa/agent` juga fallback ke bookmarklet manual:
-```js
-javascript:(async()=>{const t=await grecaptcha.enterprise.execute("6LeTGMcsAAAAALuIlkVwIxaAuZA8VledA6d3Nnb0",{action:"agentic_chat_submit"});await navigator.clipboard.writeText(t);alert("Token tercopy! Berlaku 2 menit")})()
-```
-Ambil token fresh di browser asli di https://arena.ai/agent (udah login), paste ke CLI.
-
-File: `chat-with-manual-token.mjs`
 ```bash
-node chat-with-manual-token.mjs --cookie-file fbox-final.json --token TOKEN --message "halo"
+# Clone repository
+git clone https://github.com/firirumniaaa/renaarena.git
+cd renaarena
+
+# Install dependensi
+npm install
 ```
-Response 200 {id} -> https://arena.ai/agent/{id}
 
-## Akun yang berhasil (tanpa titik)
-- monicamabar10@fboxmail.com / Ppsm@1919 (manual work chat)
-- rakawijaya10612@fboxmail.com / Ppsm@4600 (auto via ID proxy)
-Cookie ada di fbox-final.json (4208 char)
+---
 
-## Penting
-Jangan pernah share PAT di chat. Revoke token yang ke-expose.
-Push repo manual via SSH atau via GitHub web, jangan paste token di chat.
+## 🎮 Cara Penggunaan
+
+### 1. Menu Interaktif (CLI)
+Jalankan menu interaktif dengan perintah:
+```bash
+npm start
+# atau
+node cli.js
+```
+
+### 2. Buat Akun Arena.ai Baru Otomatis
+```bash
+npm run create
+# atau
+node cli.js create
+```
+Akun dan *session cookies* yang berhasil dibuat akan otomatis tersimpan di `active-account.json`.
+
+### 3. Cek Status Sesi Aktif
+```bash
+npm run check
+# atau
+node cli.js check
+```
+
+### 4. Login dengan Akun yang Sudah Ada
+```bash
+npm run login
+# atau
+node cli.js login email@domain.com Password123!
+```
+
+### 5. Chat ke Arena.ai Agent Mode
+```bash
+npm run chat -- --message "Buatkan aplikasi Todo sederhana dengan HTML dan JS"
+# atau
+node cli.js chat --message "Analisis tren AI tahun ini"
+```
+
+### 6. Buka & Baca Isi Sesi (Tanpa Buka Situs Arena.ai)
+```bash
+node cli.js view [sessionId]
+```
+Jika `sessionId` dikosongkan, perintah ini akan otomatis membaca sesi terakhir yang tersimpan di `last-session.json`.
+
+### 7. Jalankan Web Dashboard
+```bash
+npm run web
+```
+Buka browser di `http://localhost:3000` untuk mengakses dashboard visual.
+
+---
+
+## 🔑 Mengatasi reCAPTCHA 403 (Bookmarklet)
+
+Arena.ai menggunakan **Google reCAPTCHA Enterprise** dengan verifikasi aksi `agentic_chat_submit`. Jika permintaan chat otomatis ditolak dengan pesan `403 recaptcha validation failed`, gunakan Bookmarklet praktis berikut:
+
+1. Buat bookmark baru di browser (Chrome / Edge / Firefox / Brave).
+2. Isi URL bookmark dengan kode berikut:
+```javascript
+javascript:(async()=>{try{const t=await grecaptcha.enterprise.execute("6LeTGMcsAAAAALuIlkVwIxaAuZA8VledA6d3Nnb0",{action:"agentic_chat_submit"});await navigator.clipboard.writeText(t);alert("✅ Token reCAPTCHA berhasil disalin!\n\nBerlaku ~2 menit. Tempel sekarang di CLI / Web Dashboard.");}catch(e){prompt("Salin token ini:",await grecaptcha.enterprise.execute("6LeTGMcsAAAAALuIlkVwIxaAuZA8VledA6d3Nnb0",{action:"agentic_chat_submit"}))}})()
+```
+3. Buka halaman `https://arena.ai/agent` di browser (dalam keadaan login).
+4. Klik bookmark tersebut. Token reCAPTCHA fresh (skor 0.9) akan **otomatis tersalin ke clipboard**.
+5. Tempelkan token tersebut di CLI atau Web Dashboard saat diminta.
+
+---
+
+## 📁 Struktur Proyek
+
+```text
+renaarena/
+├── lib/
+│   ├── account.js      # Auto temp account generator & mailbox poller
+│   ├── auth.js         # Session validation (/api/me) & login manager
+│   ├── chat.js         # API stream client (/nextjs-api/stream/create-chat)
+│   ├── cookieJar.js    # Cookie jar handler & HTTP redirect follower
+│   ├── proxy.js        # Residential proxy agent dispatcher
+│   ├── recaptcha.js   # reCAPTCHA minter & bookmarklet definition
+│   └── session.js      # Local session parser & reader
+├── public/
+│   └── index.html      # Frontend Web Dashboard (Dark Mode UI)
+├── cli.js              # Command Line Interface utama
+├── server.js           # Server Web Dashboard lokal (Port 3000)
+├── active-account.json # Sesi akun aktif yang sedang digunakan
+├── accounts.json       # Database akun tersimpan
+├── package.json        # Dependensi & NPM scripts
+└── README.md           # Dokumentasi proyek
+```
+
+---
+
+## 📄 Lisensi
+ISC License.

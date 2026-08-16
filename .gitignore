@@ -1,0 +1,8 @@
+node_modules/
+active-account.json
+accounts.json
+*.log
+session-rsc-dump.txt
+chat-history.json
+last-session.json
+.env*

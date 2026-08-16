@@ -1,19 +1,32 @@
 {
-  "name": "arena-headless",
+  "name": "renaarena",
+  "version": "2.0.0",
   "type": "module",
-  "version": "1.0.0",
-  "scripts": {
-    "start": "node arena-cli.mjs",
-    "chat": "node arena-cli.mjs chat",
-    "temp": "node temp-account.mjs"
+  "description": "Arena.ai Agent Mode Toolkit - Auto Temp Account, Session Manager, & Headless Chat",
+  "main": "cli.js",
+  "bin": {
+    "renaarena": "./cli.js"
   },
-  "description": "Jalankan Agent Mode arena.ai tanpa browser, langsung dari terminal.",
-  "main": "index.js",
-  "keywords": [],
-  "author": "",
+  "scripts": {
+    "start": "node cli.js",
+    "create": "node cli.js create",
+    "chat": "node cli.js chat",
+    "check": "node cli.js check",
+    "login": "node cli.js login",
+    "web": "node server.js",
+    "test": "node cli.js check"
+  },
+  "keywords": [
+    "arena-ai",
+    "agent-mode",
+    "llm",
+    "automation",
+    "recaptcha"
+  ],
+  "author": "firirumniaaa",
   "license": "ISC",
   "dependencies": {
-    "https-proxy-agent": "^9.1.0",
+    "https-proxy-agent": "^7.0.6",
     "puppeteer": "^24.43.1",
     "puppeteer-extra": "^3.3.6",
     "puppeteer-extra-plugin-stealth": "^2.11.2",
