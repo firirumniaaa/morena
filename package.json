@@ -1,0 +1,23 @@
+{
+  "name": "arena-headless",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node arena-cli.mjs",
+    "chat": "node arena-cli.mjs chat",
+    "temp": "node temp-account.mjs"
+  },
+  "description": "Jalankan Agent Mode arena.ai tanpa browser, langsung dari terminal.",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "https-proxy-agent": "^9.1.0",
+    "puppeteer": "^24.43.1",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "undici": "^7.29.0",
+    "ws": "^8.21.3"
+  }
+}
